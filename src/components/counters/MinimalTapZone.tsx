@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTasbeehStore } from '../../store/tasbeehStore';
 import { useTheme } from '../../themes/ThemeProvider';
-import { ArrowLeft, RotateCcw } from 'lucide-react';
+import { ArrowLeft, RotateCcw, X } from 'lucide-react';
 
 interface Ripple {
     id: number;
@@ -11,7 +11,7 @@ interface Ripple {
 }
 
 export const MinimalTapZone: React.FC = () => {
-    const { currentCount, increment, decrement, reset } = useTasbeehStore();
+    const { currentCount, increment, decrement, reset, setCounterShape } = useTasbeehStore();
     const { activeTheme } = useTheme();
     const [ripples, setRipples] = useState<Ripple[]>([]);
 
@@ -41,6 +41,21 @@ export const MinimalTapZone: React.FC = () => {
             {/* Background Texture/Atmosphere */}
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/[0.02] to-transparent opacity-50" />
 
+            {/* Exit Button - Top Right */}
+            <motion.button
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                whileTap={{ scale: 0.9 }}
+                onClick={(e) => {
+                    e.stopPropagation();
+                    setCounterShape('nano-pulse');
+                }}
+                className="absolute top-6 right-6 z-50 p-4 rounded-full bg-black/40 border border-white/10 backdrop-blur-xl text-white/60 hover:text-white hover:bg-white/10 transition-all group"
+            >
+                <X className="w-6 h-6" />
+                <span className="absolute top-full right-0 mt-2 text-[10px] uppercase font-bold tracking-widest opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap bg-black px-2 py-1 rounded border border-white/10">Exit Tap Mode</span>
+            </motion.button>
+
             <AnimatePresence>
                 {ripples.map(ripple => (
                     <motion.div
@@ -65,18 +80,18 @@ export const MinimalTapZone: React.FC = () => {
                 ))}
             </AnimatePresence>
 
-            {/* Counter Display */}
+            {/* Counter Display Container - Medium Popup Feel */}
             <motion.div
                 key={currentCount}
                 initial={{ scale: 0.9, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                className="relative z-10 flex flex-col items-center select-none"
+                className="relative z-10 flex flex-col items-center select-none w-full max-w-lg p-12"
             >
-                <span className="text-[14rem] font-thin tracking-tighter tabular-nums leading-none opacity-80">
+                <span className="text-9xl sm:text-[14rem] font-thin tracking-tighter tabular-nums leading-none opacity-80 select-none drop-shadow-2xl">
                     {currentCount}
                 </span>
-                <span className="text-xs font-black opacity-30 uppercase tracking-[0.5em] mt-8 bg-white/5 px-4 py-2 rounded-full border border-white/5">
-                    Tap to increment
+                <span className="text-xs font-black opacity-30 uppercase tracking-[0.5em] mt-8 bg-white/5 px-6 py-3 rounded-full border border-white/5 backdrop-blur-md">
+                    Tap Anywhere
                 </span>
             </motion.div>
 

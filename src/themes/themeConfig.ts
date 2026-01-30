@@ -225,3 +225,51 @@ export const THEMES: Theme[] = [
     glowColor: 'rgba(59, 130, 246, 0.4)'
   },
   {
+    id: 'sunset-blade',
+    name: 'Sunset Blade',
+    type: 'modern',
+    colors: {
+      background: '#1a0505',
+      surface: '#2a0a0a',
+      primary: '#fb923c',
+      secondary: '#450a0a',
+      accent: '#ef4444',
+      text: '#fff7ed',
+      muted: '#9a3412',
+      border: '#7f1d1d'
+    },
+    glowColor: 'rgba(251, 146, 60, 0.5)'
+  },
+  {
+    id: 'arctic-aurora',
+    name: 'Arctic Aurora',
+    type: 'spiritual',
+    colors: {
+      background: '#041d1d',
+      surface: '#062c2c',
+      primary: '#2dd4bf',
+      secondary: '#0f4c4c',
+      accent: '#e0f2fe',
+      text: '#ecfeff',
+      muted: '#115e59',
+      border: '#134e4a'
+    },
+    glowColor: 'rgba(45, 212, 191, 0.5)'
+  },
+  {
+    id: 'golden-luxury',
+    name: 'Golden Luxury',
+    type: 'modern',
+    colors: {
+      background: '#0c0a00',
+      surface: '#120f00',
+      primary: '#eab308',
+      secondary: '#262000',
+      accent: '#fef08a',
+      text: '#fefce8',
+      muted: '#854d0e',
+      border: '#422006'
+    },
+    glowColor: 'rgba(234, 179, 8, 0.5)'
+  }
+];

@@ -22,7 +22,7 @@ export const MandalaCounter: React.FC = () => {
             <motion.button
                 whileTap={{ scale: 0.98 }}
                 onClick={increment}
-                className="relative w-72 h-72 flex items-center justify-center outline-none group"
+                className="relative w-[75vmin] h-[75vmin] max-w-[300px] max-h-[300px] flex items-center justify-center outline-none group"
             >
                 {/* Multi-layered Frame */}
                 <div className="absolute inset-0 rounded-full border-[1px] border-white/10 bg-gradient-to-br from-black/60 to-black/20 backdrop-blur-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]" />

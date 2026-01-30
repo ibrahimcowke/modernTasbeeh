@@ -37,14 +37,14 @@ export const Analytics: React.FC<AnalyticsProps> = ({ onClose }) => {
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="fixed inset-0 z-50 bg-black flex flex-col"
+            className="fixed bottom-0 left-0 right-0 z-50 bg-[#0a0a0a] rounded-t-[2.5rem] border-t border-white/10 max-h-[90vh] flex flex-col shadow-2xl"
         >
-            <header className="relative z-10 flex items-center justify-between p-6">
-                <button onClick={onClose} className="p-3 rounded-2xl bg-white/5 border border-white/10">
-                    <ArrowLeft className="w-6 h-6" />
+            <header className="relative z-10 flex items-center justify-between p-5 border-b border-white/5">
+                <button onClick={onClose} className="p-2.5 rounded-xl bg-white/5 border border-white/10">
+                    <ArrowLeft className="w-5 h-5 text-white/70" />
                 </button>
-                <h2 className="text-xl font-bold">Insights</h2>
-                <div className="w-12" />
+                <h2 className="text-xl font-bold tracking-tight">Insights</h2>
+                <div className="w-10" />
             </header>
 
             <div className="flex-1 overflow-y-auto px-6 space-y-8 pb-32">

@@ -22,15 +22,15 @@ export const PillSlider: React.FC = () => {
             </div>
 
             {/* Main Capsule Container (Image 1) */}
-            <div className="relative w-48 h-[min(70vh,600px)] bg-white/20 backdrop-blur-3xl rounded-[6rem] border border-white/40 shadow-[0_20px_50px_rgba(0,0,0,0.1),inset_0_2px_10px_rgba(255,255,255,0.5)] flex flex-col items-center py-2 overflow-hidden shrink-1">
+            <div className="relative w-full max-w-xs h-[min(65vh,500px)] bg-white/20 backdrop-blur-3xl rounded-[4rem] border border-white/40 shadow-[0_20px_50px_rgba(0,0,0,0.1),inset_0_2px_10px_rgba(255,255,255,0.5)] flex flex-col items-center py-2 overflow-hidden shrink-1 mx-4">
 
                 {/* Scrollable/Interactive Column */}
                 <div className="flex flex-col items-center gap-2 w-full h-full overflow-y-auto no-scrollbar pt-2 px-2 pb-10">
 
                     {/* Top Status Capsule */}
-                    <div className="shrink-0 w-32 h-32 rounded-full bg-white/60 shadow-inner flex flex-col items-center justify-center border border-white/60 mb-2">
-                        <span className="text-3xl font-bold text-[#2d5a57]">{currentCount}</span>
-                        <span className="text-[10px] uppercase tracking-widest opacity-60 text-[#2d5a57]">Count</span>
+                    <div className="shrink-0 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white/60 shadow-inner flex flex-col items-center justify-center border border-white/60 mb-2">
+                        <span className="text-2xl sm:text-3xl font-bold text-[#2d5a57]">{currentCount}</span>
+                        <span className="text-[9px] uppercase tracking-widest opacity-60 text-[#2d5a57]">Count</span>
                     </div>
 
                     {/* Interaction Buttons (Capsules) */}
@@ -41,7 +41,7 @@ export const PillSlider: React.FC = () => {
                                 key={i}
                                 whileTap={{ scale: 0.95 }}
                                 onClick={increment}
-                                className={`shrink-0 relative w-32 h-12 rounded-full border transition-all duration-300 flex items-center justify-center overflow-hidden
+                                className={`shrink-0 relative w-28 sm:w-32 h-12 rounded-full border transition-all duration-300 flex items-center justify-center overflow-hidden
                                     ${isActive
                                         ? 'bg-[#8ed1cc] border-[#5fa49f] shadow-lg scale-105'
                                         : 'bg-white/40 border-white/40 opacity-60'

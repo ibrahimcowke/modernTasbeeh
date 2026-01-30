@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 
-export type CounterShape = 'nano-pulse' | 'banana-slide' | 'pro-orb' | 'digital-beads' | 'zen-void' | 'mandala' | 'slider' | 'ethereal' | 'tap' | 'stones' | 'beads' | 'cosmic-wheel' | 'holo-wave' | 'liquid-mercury' | 'galaxy-spiral';
+export type CounterShape = 'nano-pulse' | 'banana-slide' | 'pro-orb' | 'digital-beads' | 'zen-void' | 'mandala' | 'slider' | 'ethereal' | 'tap' | 'stones' | 'beads' | 'cosmic-wheel' | 'holo-wave' | 'liquid-mercury' | 'galaxy-spiral' | 'quantum-cloud' | 'ornate-sphere';
 
 export interface Dhikr {
   id: string;
@@ -140,4 +140,7 @@ export const useTasbeehStore = create<TasbeehState>()(
     }),
     {
       name: 'tasbeeh-storage',
-      storage: createJSONStorage((
+      storage: createJSONStorage(() => localStorage),
+    }
+  )
+);

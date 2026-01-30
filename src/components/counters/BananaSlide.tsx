@@ -8,9 +8,9 @@ export const BananaSlide: React.FC = () => {
     const { activeTheme } = useTheme();
 
     return (
-        <div className="relative w-full flex-1 min-h-[400px] flex items-center justify-center">
+        <div className="relative w-full flex-1 min-h-[50vh] flex items-center justify-center">
             {/* The Vertical Rail */}
-            <div className="relative w-32 h-[500px] bg-white/[0.03] backdrop-blur-3xl rounded-[4rem] border border-white/5 shadow-inner flex flex-col items-center justify-end p-4 overflow-hidden">
+            <div className="relative w-32 h-[min(65vh,500px)] max-h-[500px] bg-white/[0.03] backdrop-blur-3xl rounded-[4rem] border border-white/5 shadow-inner flex flex-col items-center justify-end p-4 overflow-hidden">
 
                 {/* Background Dynamic Pattern */}
                 <div className="absolute inset-0 opacity-10 pointer-events-none flex flex-wrap gap-4 p-8">
@@ -55,15 +55,15 @@ export const BananaSlide: React.FC = () => {
                 </motion.div>
             </div>
 
-            {/* Side Floating Data */}
-            <div className="absolute left-[calc(50%+100px)] flex flex-col gap-8">
-                <div className="flex flex-col">
-                    <span className="text-[10px] uppercase font-bold tracking-[0.4em] text-white/20">Session</span>
-                    <span className="text-2xl font-black text-white/60">{currentCount}</span>
+            {/* Side Floating Data - Responsive Position */}
+            <div className="absolute right-4 bottom-4 md:right-auto md:bottom-auto md:left-[calc(50%+100px)] flex flex-col md:flex-col gap-4 md:gap-8 pointer-events-none">
+                <div className="flex flex-col items-end md:items-start bg-black/20 md:bg-transparent p-2 rounded-lg md:p-0 backdrop-blur-sm md:backdrop-blur-none border border-white/5 md:border-none">
+                    <span className="text-[9px] uppercase font-bold tracking-[0.2em] text-white/40">Session</span>
+                    <span className="text-xl md:text-2xl font-black text-white/80">{currentCount}</span>
                 </div>
-                <div className="flex flex-col">
-                    <span className="text-[10px] uppercase font-bold tracking-[0.4em] text-white/20">Goal</span>
-                    <span className="text-2xl font-black text-white/60">33</span>
+                <div className="flex flex-col items-end md:items-start bg-black/20 md:bg-transparent p-2 rounded-lg md:p-0 backdrop-blur-sm md:backdrop-blur-none border border-white/5 md:border-none">
+                    <span className="text-[9px] uppercase font-bold tracking-[0.2em] text-white/40">Goal</span>
+                    <span className="text-xl md:text-2xl font-black text-white/80">33</span>
                 </div>
             </div>
         </div>

@@ -15,6 +15,10 @@ import { DigitalBeads } from './components/counters/DigitalBeads';
 import { ZenVoid } from './components/counters/ZenVoid';
 import { CosmicWheel } from './components/counters/CosmicWheel';
 import { HoloWave } from './components/counters/HoloWave';
+import { LiquidMercury } from './components/counters/LiquidMercury';
+import { QuantumCloud } from './components/counters/QuantumCloud';
+import { OrnateSphere } from './components/counters/OrnateSphere';
+import { GalaxySpiral } from './components/counters/GalaxySpiral';
 import { DhikrManager } from './pages/DhikrManager';
 import { Settings } from './pages/Settings';
 import { Analytics } from './pages/Analytics';
@@ -23,10 +27,12 @@ import { Sidebar } from './components/layout/Sidebar';
 import { BottomNav } from './components/layout/BottomNav';
 import { triggerHaptic, playSoftClick } from './utils/feedback';
 import { DuaParticles } from './components/effects/DuaParticles';
+import { useIdle } from './hooks/useIdle';
 
 function App() {
     const { increment, reset, activeDhikrId, dhikrs, counterShape, soundEnabled, hapticEnabled } = useTasbeehStore();
     const [activeTab, setActiveTab] = useState<'home' | 'dhikr' | 'analytics' | 'settings'>('home');
+    const isIdle = useIdle(3000);
 
     const activeDhikr = dhikrs.find(d => d.id === activeDhikrId);
 
@@ -51,6 +57,10 @@ function App() {
             case 'beads': return <RealBeads />;
             case 'cosmic-wheel': return <CosmicWheel />;
             case 'holo-wave': return <HoloWave />;
+            case 'liquid-mercury': return <LiquidMercury />;
+            case 'galaxy-spiral': return <GalaxySpiral />;
+            case 'quantum-cloud': return <QuantumCloud />;
+            case 'ornate-sphere': return <OrnateSphere />;
             default: return <NanoPulse />;
         }
     };
@@ -78,17 +88,22 @@ function App() {
                 {/* Main Content Area */}
                 <div className="flex-1 flex flex-col h-full relative z-10 p-4 pb-28 md:p-6 text-center overflow-y-auto md:overflow-hidden">
 
-                    {/* Glass Header - Minimal Version */}
+                    {/* Glass Header - Minimal Version (Autohide) */}
                     {!isMinimal && (
-                        <header className="w-full max-w-5xl mx-auto flex justify-between items-center z-20 pt-2 px-2 shrink-0">
-                            <div className="flex flex-col items-start text-left">
+                        <motion.header
+                            initial={{ opacity: 1, y: 0 }}
+                            animate={{ opacity: isIdle ? 0 : 1, y: isIdle ? -20 : 0 }}
+                            transition={{ duration: 0.5 }}
+                            className="w-full max-w-5xl mx-auto flex justify-between items-center z-20 pt-4 px-2"
+                        >
+                            <div className="flex flex-col items-start">
                                 <h2 className="text-[10px] font-black text-white/40 uppercase tracking-[0.3em] mb-1">Focusing On</h2>
                                 <div className="flex items-center gap-3">
                                     <div className="w-1.5 h-1.5 rounded-full bg-[#fde047] shadow-[0_0_10px_#fde047]" />
                                     <h1 className="text-xl font-black tracking-tight">{activeDhikr?.arabic}</h1>
                                 </div>
                             </div>
-                        </header>
+                        </motion.header>
                     )}
 
                     {/* Main Interaction Hub */}
@@ -108,16 +123,25 @@ function App() {
                         </AnimatePresence>
 
                         {!isMinimal && (
-                            <div className="mt-2 flex flex-col items-center gap-2 max-w-[85%] text-center relative z-20 shrink-0">
+                            <motion.div
+                                animate={{ opacity: isIdle ? 0 : 1 }}
+                                transition={{ duration: 0.5 }}
+                                className="mt-2 flex flex-col items-center gap-2 max-w-[85%] text-center relative z-20 shrink-0"
+                            >
                                 <div className="h-[1px] w-8 bg-white/10" />
                                 <p className="text-sm font-medium text-white/70 leading-relaxed italic">{activeDhikr?.meaning}</p>
-                            </div>
+                            </motion.div>
                         )}
                     </main>
 
                     {/* Pro Navigation Footer - Compact Control Bar */}
                     {!isMinimal && (
-                        <footer className="w-full max-w-lg mx-auto z-20 mb-2 shrink-0 px-4">
+                        <motion.footer
+                            initial={{ opacity: 1, y: 0 }}
+                            animate={{ opacity: isIdle ? 0 : 1, y: isIdle ? 20 : 0 }}
+                            transition={{ duration: 0.5 }}
+                            className="w-full max-w-lg mx-auto z-20 mb-2 shrink-0 px-4"
+                        >
                             <div className="flex items-center gap-3 p-2 rounded-full bg-black/20 backdrop-blur-md border border-white/5">
                                 {/* Reset Button */}
                                 <button
@@ -145,7 +169,7 @@ function App() {
                                     <span className="text-[10px] font-black uppercase tracking-wider">Auto</span>
                                 </button>
                             </div>
-                        </footer>
+                        </motion.footer>
                     )}
                 </div>
 
